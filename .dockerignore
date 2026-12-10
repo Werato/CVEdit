@@ -1,0 +1,6 @@
+**
+!src/
+!src/CVEdit.Api/
+!src/CVEdit.Api/**
+**/bin/
+**/obj/
