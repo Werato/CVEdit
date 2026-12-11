@@ -1,7 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>{{NAME}}</title><style>@page{size:A4;margin:16mm}body{font:11pt Arial,sans-serif;color:#222;line-height:1.4}header{text-align:center;margin-bottom:20px}h1{font-size:24pt;margin:0;text-transform:uppercase}h2{font-size:13pt;border-bottom:2px solid #222;margin-top:18px;text-transform:uppercase}h3{font-size:11pt;margin-bottom:2px}p{margin:5px 0}.body{white-space:pre-wrap;overflow-wrap:anywhere}article{break-inside:avoid}ul{padding-left:20px}</style></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{NAME}}</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { margin: 0; font: 11pt Arial, sans-serif; color: #222; }
+table { width: 100%; max-width: 800px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+td { vertical-align: top; overflow-wrap: anywhere; }
+.header { text-align: center; padding-bottom: 20px; }
+h1 { margin: 0; font-size: 24pt; text-transform: uppercase; }
+h2 { font-size: 13pt; margin: 0; text-transform: uppercase; }
+.heading { border-bottom: 2px solid #222; padding: 10px 0 5px; }
+.content { padding: 8px 0 12px; line-height: 1.4; }
+h3 { font-size: 11pt; margin: 8px 0 2px; }
+p { margin: 5px 0; }
+.body { white-space: pre-wrap; }
+article { break-inside: avoid; }
+ul { padding-left: 20px; margin: 5px 0; }
+</style>
+</head>
 <body>
-<header><h1>{{NAME}}</h1><p>{{TITLE}}</p><p>{{CONTACT}}</p></header>
+<table>
+<tr><td class="header">
+<h1>{{NAME}}</h1>
+<p>{{TITLE}}</p>
+<p>{{CONTACT}}</p>
+</td></tr>
 {{SUMMARY}}
 {{SKILLS}}
 {{EXPERIENCE}}
@@ -9,4 +34,6 @@
 {{EDUCATION}}
 {{CERTIFICATIONS}}
 {{LANGUAGES}}
-</body></html>
+</table>
+</body>
+</html>
