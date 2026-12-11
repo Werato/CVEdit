@@ -28,7 +28,7 @@ app.Run();
 
 static string E(string? value) => HtmlEncoder.Default.Encode(value ?? "");
 static bool Valid(Resume cv) => !string.IsNullOrWhiteSpace(cv.Name) && cv.Name.Length <= 200 &&
-    (cv.Experience?.All(x => x is not null) ?? true);
+    (cv.Experience?.All(x => x is not null) ?? true) && (cv.Projects?.All(x => x is not null) ?? true);
 static string Page(string title, string body) => """
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 """ + title + """
@@ -40,7 +40,8 @@ static string RenderCv(Resume cv) => Page(E(cv.Name), "<h1>"+E(cv.Name)+"</h1><p
     Section("Professional summary", string.IsNullOrWhiteSpace(cv.Summary) ? "" : "<div class='body'>"+E(cv.Summary)+"</div>")+
     Section("Technical skills", List(cv.Skills))+
     Section("Experience", string.Concat((cv.Experience ?? []).Select(x=>"<article><h3>"+E(x.Role)+" — "+E(x.Company)+"</h3><p>"+E(x.Period)+"</p>"+List(x.Highlights)+"</article>")))+
-    Section("Education", List(cv.Education))+Section("Languages", List(cv.Languages)));
+    Section("Selected Engineering Projects", string.Concat((cv.Projects ?? []).Select(x=>"<article><h3>"+E(x.Name)+"</h3><p>"+E(x.Description)+"</p>"+List(x.Technologies)+"<p>"+E(x.Url)+"</p></article>")))+
+    Section("Education", List(cv.Education))+Section("Certifications", List(cv.Certifications))+Section("Languages", List(cv.Languages)));
 static async Task<IResult> Pdf(string html, string name, IHttpClientFactory clients, CancellationToken ct) {
     using var form = new MultipartFormDataContent();
     using var file = new ByteArrayContent(Encoding.UTF8.GetBytes(html));
@@ -56,6 +57,7 @@ static async Task<IResult> Pdf(string html, string name, IHttpClientFactory clie
     } catch (HttpRequestException) { return Results.Problem("PDF renderer unavailable", statusCode:502); }
       catch (OperationCanceledException) when (!ct.IsCancellationRequested) { return Results.Problem("PDF renderer timed out", statusCode:504); }
 }
-record Resume(string Name, string? Title, string? Contact, string? Summary, string[]? Skills, Experience[]? Experience, string[]? Education, string[]? Languages);
+record Resume(string Name, string? Title, string? Contact, string? Summary, string[]? Skills, Experience[]? Experience, string[]? Education, string[]? Languages, Project[]? Projects = null, string[]? Certifications = null);
+record Project(string? Name, string? Description, string[]? Technologies, string? Url);
 record Experience(string? Role, string? Company, string? Period, string[]? Highlights);
 record Letter(string Name, string? Recipient, string Body);
